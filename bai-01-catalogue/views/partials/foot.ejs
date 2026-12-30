@@ -1,0 +1,16 @@
+</main>
+<footer class="foot">
+  <p class="foot-name"><%= store.name %></p>
+  <p>Điện thoại: <a href="tel:<%= store.phone.replace(/\s/g, '') %>"><%= store.phone %></a></p>
+  <p>Email: <a href="mailto:<%= store.email %>"><%= store.email %></a></p>
+  <p class="note">Bản demo. Giá tham khảo, đổi từ giá mẫu USD của DummyJSON theo tỉ giá 26.000 đ. Ảnh sản phẩm: DummyJSON.</p>
+</footer>
+<div class="dock">
+  <div class="toast" role="status" data-toast></div>
+  <div class="tray" data-tray hidden>
+    <ul data-tray-items></ul>
+    <div class="tray-actions"><button class="link" data-tray-clear>Bỏ chọn</button><a class="btn" data-tray-go href="/so-sanh">So sánh</a></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<%- include('partials/head') %>
+<% if (home) { %>
+<section class="hero" style="--field:<%= front[0].field %>;--on:<%= front[0].on %>" data-hero>
+  <div class="hero-text">
+    <h1>Điện thoại, laptop và phụ kiện</h1>
+    <p>Xem thông số, so sánh máy, rồi gửi danh sách để cửa hàng báo giá.</p>
+    <a class="btn" href="#san-pham">Xem sản phẩm</a>
+    <div class="picks" role="group" aria-label="Chọn máy nổi bật">
+      <% front.forEach((x, i) => { %><button data-pick="<%= i %>" data-field="<%= x.field %>" data-on-color="<%= x.on %>" aria-label="<%= x.p.name %>" aria-pressed="<%= i === 0 %>" style="background:<%= x.field %>"><img src="<%= x.p.image %>" alt=""></button><% }) %>
+    </div>
+  </div>
+  <% front.forEach((x, i) => { %>
+  <div class="slide" data-slide <%= i ? 'hidden' : '' %>>
+    <a class="slide-photo" href="/san-pham/<%= x.p.slug %>" tabindex="-1" aria-hidden="true"><img src="<%= x.p.image %>" alt=""></a>
+    <div class="slide-info">
+      <h2><a href="/san-pham/<%= x.p.slug %>"><%= x.p.name %></a></h2>
+      <p class="slide-price"><%= money(x.p.price) %></p>
+      <dl><% ['Màn hình', 'Pin', 'Năm ra mắt'].forEach((k) => { %><div><dt><%= k %></dt><dd><%= x.p.specs[k] %></dd></div><% }) %></dl>
+    </div>
+  </div>
+  <% }) %>
+</section>
+<section class="wrap">
+  <h2>Chọn theo nhóm hàng</h2>
+  <ul class="tiles"><% tiles.forEach((t) => { %><li><a class="tile tile-<%= t.id %>" href="/?loai=<%= t.id %>"><span><strong><%= t.name %></strong><%= t.count %> sản phẩm</span><img src="<%= t.image %>" alt="" loading="lazy"></a></li><% }) %></ul>
+</section>
+<% } %>
+<section class="wrap shop" id="san-pham">
+  <% const cat = store.categories.find((c) => c.id === f.loai); const active = filters.flatMap((g) => g.options.filter((o) => o.id === f[g.key]).map((o) => ({ key: g.key, name: o.name }))); if (f.q) active.unshift({ key: 'q', name: `“${f.q}”` }); %>
+  <div class="shop-head">
+    <<%= home ? 'h2' : 'h1' %> class="page-title"><%= cat ? cat.name : f.q ? 'Kết quả tìm kiếm' : 'Tất cả sản phẩm' %></<%= home ? 'h2' : 'h1' %>>
+    <form class="sort" action="/" method="get">
+      <% ['q', 'loai', 'hang', 'gia'].forEach((k) => { if (f[k]) { %><input type="hidden" name="<%= k %>" value="<%= f[k] %>"><% } }) %>
+      <label for="sap">Sắp xếp</label>
+      <select id="sap" name="sap" data-autosubmit><% Object.keys(sorts).forEach((k) => { %><option value="<%= k %>" <%= f.sap === k ? 'selected' : '' %>><%= sorts[k] %></option><% }) %></select>
+      <noscript><button class="btn">Áp dụng</button></noscript>
+    </form>
+  </div>
+  <aside class="filters" aria-label="Bộ lọc">
+    <button class="btn plain filters-toggle" data-filters aria-expanded="false" aria-controls="bo-loc">Bộ lọc<% if (active.length) { %> (<%= active.length %>)<% } %></button>
+    <div id="bo-loc" class="filters-body">
+      <% filters.forEach((g) => { %>
+      <nav aria-label="<%= g.name %>"><h3><%= g.name %></h3>
+        <ul><% g.options.forEach((o) => { const on = f[g.key] === o.id; %><li><a href="<%= url(f, { [g.key]: on ? '' : o.id }) %>" <%- on ? 'aria-current="true"' : '' %>><span><%= o.name %></span><span class="num"><%= o.count %></span></a></li><% }) %></ul>
+      </nav><% }) %>
+    </div>
+  </aside>
+  <div class="results">
+    <div class="active"><p><%= result.total %> sản phẩm</p>
+      <% active.forEach((a) => { %><a class="chip" href="<%= url(f, { [a.key]: '' }) %>" aria-label="Bỏ lọc <%= a.name %>"><%= a.name %><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></a><% }) %>
+      <% if (active.length > 1) { %><a class="clear" href="/">Xóa hết</a><% } %>
+    </div>
+    <% if (result.total) { %>
+    <ul class="grid"><% result.items.forEach((p) => { %><%- include('partials/card', { p }) %><% }) %></ul>
+    <% } else { %>
+    <div class="empty"><p>Không có sản phẩm nào khớp. Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.</p><a class="btn" href="/">Xem tất cả sản phẩm</a></div>
+    <% } %>
+    <% if (result.pages > 1) { %>
+    <nav class="pages" aria-label="Phân trang"><% for (let i = 1; i <= result.pages; i++) { %><a href="<%= url(f, { trang: i }) %>#san-pham" aria-label="Trang <%= i %>" <%- i === result.page ? 'aria-current="page"' : '' %>><%= i %></a><% } %></nav>
+    <% } %>
+  </div>
+</section>
+<%- include('partials/foot') %>

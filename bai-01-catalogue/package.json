@@ -1,0 +1,19 @@
+{
+  "name": "bai-01-catalogue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catalogue trực tuyến",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=16.17"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.0.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0"
+  }
+}

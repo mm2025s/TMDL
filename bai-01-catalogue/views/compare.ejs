@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+<section class="wrap" data-compare-page="<%= c.list.map((p) => p.slug).join(',') %>">
+  <h1 class="page-title">So sánh</h1>
+  <% if (c.list.length < 2) { %>
+  <div class="empty"><p><%= c.list.length ? `Đã chọn ${c.list[0].name}. Chọn thêm một máy cùng loại để so sánh.` : 'Chưa chọn máy nào. Bấm “So sánh” ở hai hoặc ba sản phẩm cùng loại.' %></p><a class="btn" href="/?loai=<%= c.list.length ? c.list[0].category : 'dien-thoai' %>">Chọn máy</a></div>
+  <% } else { %>
+  <label class="check"><input type="checkbox" data-diff> Chỉ hiện điểm khác nhau</label>
+  <table class="compare" role="table" style="--n:<%= c.list.length %>">
+    <thead role="rowgroup"><tr role="row"><td role="cell" class="corner"><% if (!c.full) { %><a href="/?loai=<%= c.list[0].category %>">Thêm máy</a><% } %></td>
+      <% c.list.forEach((p) => { %><th role="columnheader" scope="col">
+        <a class="compare-item" href="/san-pham/<%= p.slug %>"><span class="view<%= p.cropped ? ' cropped' : '' %>" style="--tint:<%= p.tint %>"><img src="<%= p.image %>" alt=""></span><%= p.name %></a>
+        <a class="remove" href="/so-sanh?sp=<%= c.list.filter((x) => x !== p).map((x) => x.slug).join(',') %>" aria-label="Bỏ <%= p.name %>">Bỏ</a>
+      </th><% }) %></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Giá tham khảo</th><% c.list.forEach((p) => { %><td role="cell"><strong><%= money(p.price) %></strong><% if (p.price === c.cheapest) { %><span class="tag">Rẻ nhất</span><% } %></td><% }) %></tr>
+    </tbody>
+    <% c.groups.forEach((g) => { %><tbody role="rowgroup" class="<%= g.rows.every((r) => r.same) ? 'same' : '' %>">
+      <tr role="row" class="group"><th role="columnheader" scope="colgroup" colspan="<%= c.list.length + 1 %>"><%= g.name %></th></tr>
+      <% g.rows.forEach((r) => { %><tr role="row" class="<%= r.same ? 'same' : '' %>"><th role="rowheader" scope="row"><%= r.name %></th><% r.values.forEach((v, i) => { %><td role="cell"><%= v || 'Chưa có số liệu' %><% if (r.tags[i]) { %><span class="tag"><%= r.tags[i] %></span><% } %></td><% }) %></tr><% }) %>
+    </tbody><% }) %>
+  </table>
+  <% } %>
+</section>
+<%- include('partials/foot') %>

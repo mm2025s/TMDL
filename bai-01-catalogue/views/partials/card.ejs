@@ -1,0 +1,9 @@
+<li class="card">
+  <a class="card-link" href="/san-pham/<%= p.slug %>">
+    <span class="view<%= p.cropped ? ' cropped' : '' %>" style="--tint:<%= p.tint %>"><img src="<%= p.image %>" alt="" loading="lazy"><% if (!p.inStock) { %><span class="out">Tạm hết hàng</span><% } %></span>
+    <span class="card-name"><%= p.name %></span>
+    <span class="card-spec"><%= p.short %></span>
+    <span class="card-price"><%= money(p.price) %></span>
+  </a>
+  <div class="card-actions"><%- include('actions', { p, small: true }) %></div>
+</li>

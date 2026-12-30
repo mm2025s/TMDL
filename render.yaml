@@ -1,0 +1,12 @@
+# Cấu hình deploy trên Render (gói miễn phí)
+services:
+  - type: web
+    name: catalogue-ke-may
+    runtime: node
+    plan: free
+    rootDir: bai-01-catalogue
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 16.20.2

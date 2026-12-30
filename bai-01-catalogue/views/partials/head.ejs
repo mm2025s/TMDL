@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> | <%= store.name %></title>
+<link rel="icon" href="data:,">
+<script>document.documentElement.className = 'js'</script>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung chính</a>
+<header class="top">
+  <a class="brand" href="/"><%= store.name %></a>
+  <form class="search" action="/" method="get" role="search">
+    <input type="search" name="q" value="<%= f ? f.q : '' %>" aria-label="Tìm sản phẩm" placeholder="Tìm iPhone, Samsung, laptop…">
+    <button>Tìm</button>
+  </form>
+  <a class="list-link" href="/danh-sach"><span class="long">Danh sách hỏi giá</span><span class="short">Hỏi giá</span> <span data-count hidden></span></a>
+</header>
+<main id="main">

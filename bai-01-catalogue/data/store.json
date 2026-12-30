@@ -1,0 +1,11 @@
+{
+  "name": "Kệ Máy",
+  "phone": "0900 000 000",
+  "email": "lienhe@example.com",
+  "categories": [
+    { "id": "dien-thoai", "name": "Điện thoại" },
+    { "id": "laptop", "name": "Laptop" },
+    { "id": "may-tinh-bang", "name": "Máy tính bảng" },
+    { "id": "phu-kien", "name": "Phụ kiện" }
+  ]
+}

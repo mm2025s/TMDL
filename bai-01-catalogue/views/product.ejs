@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span>/</span><a href="/?loai=<%= p.category %>"><%= p.categoryName %></a><span>/</span><span aria-current="page"><%= p.name %></span></nav>
+<article class="wrap product">
+  <div class="stage<%= p.cropped ? ' cropped' : '' %>" style="--tint:<%= p.tint %>"><img src="<%= p.image %>" alt="<%= p.name %>"></div>
+  <div class="info">
+    <a class="maker" href="/?hang=<%= p.brandId %>"><%= p.brand %></a>
+    <h1><%= p.name %></h1>
+    <p class="price"><%= money(p.price) %></p>
+    <p class="muted">Giá tham khảo. <%= p.inStock ? 'Còn hàng.' : 'Tạm hết hàng, vẫn có thể hỏi giá.' %></p>
+    <% if (p.description) { %><p><%= p.description %></p><% } %>
+    <% if (Object.keys(p.specs).length) { %><dl class="facts"><% Object.entries(p.specs).forEach(([k, v]) => { %><div><dt><%= k %></dt><dd><%= v %></dd></div><% }) %></dl><% } %>
+    <div class="buy"><%- include('partials/actions', { p, small: false }) %></div>
+    <p class="muted">Mã sản phẩm <%= p.code %></p>
+  </div>
+</article>
+<% if (p.details) { %>
+<section class="band"><div class="wrap"><h2>Thông số kỹ thuật</h2>
+  <div class="spec-groups"><% Object.entries(p.details).forEach(([group, rows]) => { %>
+    <section><h3><%= group %></h3>
+      <dl class="spec"><% Object.entries(rows).forEach(([k, v]) => { %><div><dt><%= k %></dt><dd><%= v %></dd></div><% }) %></dl>
+    </section><% }) %>
+  </div>
+</div></section>
+<% } %>
+<section class="wrap"><h2>Sản phẩm liên quan</h2>
+  <ul class="grid four"><% related.forEach((r) => { %><%- include('partials/card', { p: r }) %><% }) %></ul>
+</section>
+<%- include('partials/foot') %>

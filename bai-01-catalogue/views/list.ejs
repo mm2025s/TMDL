@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<section class="wrap" data-list data-email="<%= store.email %>">
+  <h1 class="page-title">Danh sách hỏi giá</h1>
+  <noscript><p>Trang này cần bật JavaScript để lưu danh sách trên trình duyệt.</p></noscript>
+  <div data-empty hidden class="empty"><p>Chưa có sản phẩm nào. Bấm “Hỏi giá” ở sản phẩm bạn quan tâm.</p><a class="btn" href="/">Xem catalogue</a></div>
+  <div data-filled hidden class="quote">
+    <ul class="rows" data-rows></ul>
+    <aside class="summary" aria-label="Tổng cộng">
+      <p class="muted" data-qty></p>
+      <p class="sum">Tạm tính <strong data-total></strong></p>
+      <a class="btn" data-mail href="#">Gửi qua email</a>
+      <button class="btn plain" data-copy>Sao chép danh sách</button>
+      <p class="muted">Giá tham khảo. Cửa hàng <%= store.name %> sẽ báo giá chính thức.</p>
+    </aside>
+  </div>
+</section>
+<%- include('partials/foot') %>
